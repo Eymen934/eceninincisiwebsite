@@ -1,0 +1,469 @@
+:root {
+  --primary-color: #2a9d8f; /* Kurumsal deniz mavisi tonları */
+  --secondary-color: #264653; /* Koyu lacivert */
+  --background-color: #f0f4f8;
+  --text-color: #333333;
+  --white: #ffffff;
+  --shadow: 0 4px 12px rgba(0,0,0,0.1);
+  --border-radius: 12px;
+  --transition: all 0.3s ease;
+  --font-family: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0; padding: 0; box-sizing: border-box;
+  font-family: var(--font-family);
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+header {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: var(--white);
+  padding: 30px 15px;
+  font-weight: 700;
+  font-size: 2rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  background-color: var(--primary-color);
+  padding: 12px 0;
+  gap: 30px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  position: relative;
+  padding: 5px 8px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+nav a:hover,
+nav a.active {
+  background-color: var(--secondary-color);
+}
+
+main {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 15px;
+  flex-grow: 1;
+}
+
+/* Profile Section */
+.profile {
+  background-color: var(--white);
+  padding: 25px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.profile img {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid var(--primary-color);
+  margin-bottom: 15px;
+}
+
+.profile h2 {
+  color: var(--primary-color);
+  font-size: 1.8rem;
+}
+
+/* Footer */
+footer {
+  background-color: var(--secondary-color);
+  color: var(--white);
+  text-align: center;
+  padding: 20px 15px;
+  font-size: 0.9rem;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  box-shadow: var(--shadow);
+  user-select: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .profile img {
+    width: 180px;
+    height: 180px;
+  }
+  .profile h2 {
+    font-size: 1.4rem;
+  }
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+  gap: 25px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  padding: 15px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.product-card h3 {
+  font-size: 1.2rem;
+  color: #2a9d8f;
+  margin-bottom: 8px;
+}
+
+.product-card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.product-card:hover {
+  transform: translateY(-4px); /* Azaltıldı */
+  box-shadow: 0 10px 25px rgba(42, 157, 143, 0.4);
+}
+
+#cart-section {
+  margin: 20px 0;
+}
+
+#go-to-order-btn,
+.app-button,
+.redirect-to-stores-btn { /* Ortak buton stili eklendi */
+  background-color: var(--primary-color);
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  display: block; 
+  width: 100%;
+  margin-top: 20px;
+  text-align: center;
+  text-decoration: none;
+}
+
+#go-to-order-btn:hover,
+.app-button:hover,
+.redirect-to-stores-btn:hover {
+  background-color: #1f6f6a;
+}
+
+.remove-btn, .clear-cart-btn, #logout-btn {
+    background: #e76f51;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+.remove-btn:hover, .clear-cart-btn:hover, #logout-btn:hover {
+    background: #d62828;
+}
+.clear-cart-btn, #logout-btn {
+    margin-top: 15px;
+    width: 100%;
+    display: block;
+}
+
+/* Diğer Sepet/Form/Dark Mode CSS'leri */
+
+#cart-summary { 
+  margin-top: 15px;
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+#cart-list {
+  list-style: none;
+  margin-bottom: 10px;
+  max-height: 250px; 
+  overflow-y: auto;
+}
+
+#cart-list li {
+  padding: 10px 0px;
+  border-bottom: 1px solid #ddd;
+  font-weight: 500;
+  color: #264653;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.remove-btn {
+  font-size: 1rem;
+  padding: 5px 10px;
+}
+
+#empty-cart-msg {
+  font-style: italic;
+  color: #999;
+  text-align: center;
+  padding: 20px;
+}
+
+#order-form label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #264653;
+}
+
+#order-form input,
+#order-form textarea,
+#auth-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  resize: none;
+}
+
+#order-form button,
+#auth-form button {
+  background-color: #2a9d8f;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 15px;
+}
+
+#order-form button:hover,
+#auth-form button:hover {
+  background-color: #1f6f6a;
+}
+
+/* Dark Mode CSS */
+body.dark-mode {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+
+body.dark-mode header,
+body.dark-mode nav {
+  background: linear-gradient(135deg, #1e3c34, #135942);
+  color: #ddd;
+}
+
+body.dark-mode .profile {
+    background-color: #1e1e1e;
+    color: #ddd;
+}
+
+body.dark-mode .product-card {
+  background-color: #1e1e1e;
+  color: #ddd;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+body.dark-mode #cart-summary,
+body.dark-mode #order-form-section,
+body.dark-mode #auth,
+body.dark-mode #stores .store-card {
+  background-color: #222;
+  color: #eee;
+}
+
+body.dark-mode input,
+body.dark-mode textarea {
+  background-color: #333;
+  color: #eee;
+  border: 1px solid #555;
+}
+
+body.dark-mode #order-form label {
+  color: #eee;
+}
+
+body.dark-mode #go-to-order-btn,
+body.dark-mode #order-form button,
+body.dark-mode .add-to-cart-btn,
+body.dark-mode #auth-form button,
+body.dark-mode .app-button,
+body.dark-mode .redirect-to-stores-btn {
+  background-color: #135942;
+}
+
+body.dark-mode #go-to-order-btn:hover,
+body.dark-mode #order-form button:hover,
+body.dark-mode .add-to-cart-btn:hover,
+body.dark-mode #auth-form button:hover,
+body.dark-mode .app-button:hover,
+body.dark-mode .redirect-to-stores-btn:hover {
+  background-color: #0f4a3c;
+}
+
+.add-to-cart-btn {
+  margin-top: 10px;
+  padding: 8px 15px;
+  background-color: #2a9d8f;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #1f6f6a;
+}
+
+#cart-message {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100%);
+  background-color: #2a9d8f;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-weight: 600;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: transform 0.4s ease;
+  z-index: 9999;
+  pointer-events: none;
+}
+#cart-message.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Auth Sayfası Stili */
+#auth {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 30px;
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+#auth h2 {
+  text-align: center;
+  color: var(--secondary-color);
+  margin-bottom: 25px;
+}
+#auth p {
+  text-align: center;
+  margin-top: 15px;
+}
+#auth-form label {
+  font-weight: 500;
+}
+
+/* Stores Page Styling */
+.stores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 25px;
+}
+
+.store-card {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.store-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(42, 157, 143, 0.4);
+}
+.store-card h3 {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+.store-card a {
+    display: inline-block;
+    background-color: #e76f51;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+.store-card a:hover {
+    background-color: #d62828;
+}
+
+.store-info {
+    background: #e9ecef;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    border-left: 5px solid var(--primary-color);
+}
+body.dark-mode .store-info {
+    background: #333;
+    border-left: 5px solid #135942;
+}
+/* CONTACT FORM STYLES */
+#contact-form-container {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 30px;
+    /* .profile class'ı zaten mevcut stilinizi sağlıyor */
+}
+
+/* WhatsApp İkonu için Buton Stili */
+#whatsapp-send-btn i {
+    margin-right: 8px;
+    font-size: 1.2em;
+}
+
+/* Form alanları arasındaki boşluk */
+#order-form label {
+    margin-top: 15px;
+}
